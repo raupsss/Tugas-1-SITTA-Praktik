@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | SITTA UT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="login">
+  <div class="container" style="max-width:520px">
+    <div class="card">
+      <div class="logo" style="margin-bottom:10px"><img src="assets/logo-ut.png" alt=""> SITTA</div>
+      <h1>Masuk ke SITTA</h1>
+      <p class="small">Gunakan akun UT-Daerah Anda untuk mengakses sistem pemesanan & distribusi bahan ajar.</p>
+      <form id="formLogin" class="grid">
+        <div>
+          <label>Email</label>
+          <input class="input" type="email" name="email" placeholder="nama@ut.ac.id" required>
+        </div>
+        <div>
+          <label>Password</label>
+          <div style="position:relative">
+            <input class="input" id="password" type="password" name="password" placeholder="••••••••" required
+              minlength="4">
+            <span id="togglePass" style="
+            position:absolute;
+            right:14px;
+            top:50%;
+            transform:translateY(-50%);
+            cursor:pointer;
+            font-size:18px;
+            color:#9fb0d6;
+            ">👁</span>
+          </div>
+        </div>
+        <button class="btn" type="submit">Login</button>
+      </form>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost" id="btnLupa">Lupa Password</button>
+        <button class="btn ghost" id="btnDaftar">Daftar</button>
+      </div>
+    </div>
+    <footer>© 2025 SITTA — FATHA GHANI AL RAUF</footer>
+  </div>
+
+  <!-- Modal Lupa Password -->
+  <div class="modal" id="modalLupa">
+    <div class="box">
+      <div class="header">
+        <h3>Reset Password</h3>
+        <button class="close" data-close>&times;</button>
+      </div>
+      <div class="grid">
+        <input class="input" type="email" id="resetEmail" placeholder="nama@ut.ac.id">
+        <button class="btn ok" id="btnKirimReset">Kirim tautan reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Daftar -->
+  <div class="modal" id="modalDaftar">
+    <div class="box">
+      <div class="header">
+        <h3>Registrasi Pengguna</h3>
+        <button class="close" data-close>&times;</button>
+      </div>
+      <form id="formDaftar" class="grid">
+        <div class="grid cols-2">
+          <input class="input" name="nama" placeholder="Nama lengkap" required>
+          <select class="select" name="role" required>
+            <option value="">Pilih role</option>
+            <option>Mahasiswa</option>
+            <option>Puslaba</option>
+            <option>Fakultas</option>
+            <option>Administrator</option>
+          </select>
+        </div>
+        <input class="input" name="email" type="email" placeholder="nama@ut.ac.id" required>
+        <div class="grid cols-2">
+          <input class="input" name="lokasi" placeholder="Lokasi/UPBJJ" required>
+          <input class="input" name="password" type="password" placeholder="Password" required minlength="4">
+        </div>
+        <button class="btn" type="submit">Buat Akun</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>

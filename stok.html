@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informasi Stok | SITTA UT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="stok">
+  <div class="container">
+    <header class="app">
+      <div class="logo"><img src="assets/logo-ut.png" alt=""><a href="dashboard.html">SITTA</a></div>
+      <div><button class="btn ghost" onclick="signOut()">Keluar</button></div>
+    </header>
+
+    <div class="card">
+      <h1>Informasi Stok Bahan Ajar</h1>
+      <div class="row">
+        <div class="col" style="flex:2 1 520px">
+          <table class="table" id="tbl">
+            <thead>
+              <tr>
+                <th>Cover</th>
+                <th>Kode</th>
+                <th>Nama</th>
+                <th>Jenis</th>
+                <th>Edisi</th>
+                <th>Stok</th>
+                <th>Lokasi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div id="empty" class="empty" style="display:none">Belum ada data.</div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <h3>Tambah Stok Baru</h3>
+            <form id="fAdd" class="grid">
+              <input class="input" name="kodeBarang" placeholder="Kode Mata Kuliah (mis. EKMA4216)" required>
+              <input class="input" name="namaBarang" placeholder="Nama Bahan Ajar" required>
+              <div class="grid cols-2">
+                <select class="select" name="jenisBarang" required>
+                  <option value="">Jenis</option>
+                  <option>BMP</option>
+                  <option>Non-BMP</option>
+                </select>
+                <input class="input" name="edisi" placeholder="Edisi" required>
+              </div>
+              <div class="grid cols-2">
+                <input class="input" name="stok" type="number" placeholder="Stok" required min="0">
+                <input class="input" name="kodeLokasi" placeholder="Kode Lokasi" required>
+              </div>
+              <input class="input" name="cover" placeholder="Path cover (opsional, default logo)">
+              <button class="btn ok" type="submit">Tambah</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2025 SITTA — FATHA GHANI AL RAUF</footer>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>

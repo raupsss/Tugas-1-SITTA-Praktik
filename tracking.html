@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracking Pengiriman | SITTA UT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="tracking">
+  <div class="container">
+    <header class="app">
+      <div class="logo"><img src="assets/logo-ut.png" alt=""><a href="dashboard.html">SITTA</a></div>
+      <div><button class="btn ghost" onclick="signOut()">Keluar</button></div>
+    </header>
+
+    <div class="card">
+      <h1>Tracking Pengiriman</h1>
+      <form id="f" class="grid">
+        <input class="input" name="do" placeholder="Masukkan Nomor Delivery Order, mis. 2023001234" required>
+        <button class="btn" type="submit">Cari</button>
+      </form>
+    </div>
+
+    <div id="result" class="card" style="margin-top:14px;display:none"></div>
+
+    <footer>© 2025 SITTA — FATHA GHANI AL RAUF</footer>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
