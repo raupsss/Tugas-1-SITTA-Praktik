@@ -34,26 +34,6 @@ function formatDateTime(s) {
   return d.toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
 }
 
-// ---- Seed data (dummy) ----
-var dataPengguna = [
-  {
-    id: 1,
-    nama: "Rina Putri",
-    email: "rina@ut.ac.id",
-    password: "rina123",
-    role: "Mahasiswa",
-    lokasi: "Bogor",
-  },
-  {
-    id: 2,
-    nama: "Budi Santoso",
-    email: "budi@ut.ac.id",
-    password: "budi123",
-    role: "Fakultas",
-    lokasi: "Tangerang",
-  },
-];
-
 var dataBahanAjar = [
   {
     kodeBarang: "EKMA4216",
@@ -78,7 +58,7 @@ var dataBahanAjar = [
 var dataTracking = {
   2023001234: {
     nomorDO: "2023001234",
-    nama: "Rina Putri",
+    nama: "Fatha Ghani Al Rauf",
     ekspedisi: "JNE",
     tanggalKirim: "2025-10-01",
     paket: "10 Buku BMP",
@@ -93,6 +73,42 @@ var dataTracking = {
     ],
   },
 };
+
+const USERS_KEY = "sitta_users";
+
+// default seed (kalau localStorage kosong)
+const defaultUsers = [
+  {
+    id: 1,
+    nama: "Rina Putri",
+    email: "rina@ut.ac.id",
+    password: "rina123",
+    role: "UPBJJ-UT",
+    lokasi: "Bogor",
+  },
+  {
+    id: 2,
+    nama: "Budi Santoso",
+    email: "budi@ut.ac.id",
+    password: "budi123",
+    role: "Fakultas",
+    lokasi: "Tangerang",
+  },
+];
+
+// load dari localStorage atau pakai default
+let dataPengguna = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(USERS_KEY) || "null");
+    return Array.isArray(saved) ? saved : defaultUsers.slice();
+  } catch {
+    return defaultUsers.slice();
+  }
+})();
+
+function saveUsers() {
+  localStorage.setItem(USERS_KEY, JSON.stringify(dataPengguna));
+}
 
 // ===== Page Bootstraps =====
 document.addEventListener("DOMContentLoaded", () => {
@@ -135,9 +151,11 @@ function initLogin() {
     e.preventDefault();
     const email = e.target.email.value.trim().toLowerCase();
     const password = e.target.password.value;
+
     const user = (dataPengguna || []).find(
       (u) => u.email.toLowerCase() === email && u.password === password
     );
+
     if (!user) {
       toast("Email/password yang Anda masukkan salah.");
       return;
@@ -156,11 +174,7 @@ function initLogin() {
     const exist = (dataPengguna || []).some(
       (u) => u.email.toLowerCase() === email.toLowerCase()
     );
-    toast(
-      exist
-        ? "Tautan reset telah dikirim."
-        : "Email tidak ditemukan."
-    );
+    toast(exist ? "Tautan reset telah dikirim." : "Email tidak ditemukan.");
     mLupa.classList.remove("active");
   };
 
@@ -169,21 +183,35 @@ function initLogin() {
     e.preventDefault();
     const form = new FormData(e.target);
     const obj = Object.fromEntries(form.entries());
-    obj.id = Date.now();
-    (window._registrations ||= []).push(obj);
-    
-    dataPengguna.push({
-      id: obj.id,
-      nama: obj.nama,
-      email: obj.email,
-      password: obj.password,
-      role: obj.role,
-      lokasi: obj.lokasi,
-    });
-    toast(
-      "Registrasi berhasil (simulasi). Anda bisa langsung login memakai akun baru."
-    );
-    mDaftar.classList.remove("active");
+
+    const email = String(obj.email || "")
+      .trim()
+      .toLowerCase();
+    const password = String(obj.password || "");
+    if (!email || !password) {
+      toast("Email dan password wajib diisi.");
+      return;
+    }
+    if (dataPengguna.some((u) => u.email.toLowerCase() === email)) {
+      toast("Email sudah terdaftar.");
+      return;
+    }
+
+    const userBaru = {
+      id: Date.now(),
+      nama: obj.nama?.trim() || "Pengguna Baru",
+      email,
+      password,
+      role: obj.role || "UPBJJ-UT",
+      lokasi: obj.lokasi?.trim() || "-",
+    };
+
+    dataPengguna.push(userBaru);
+    saveUsers(); // persist ke localStorage agar tidak hilang saat refresh
+
+    toast("Registrasi berhasil. Silakan login memakai email & password baru.");
+    e.target.reset();
+    $("#modalDaftar").classList.remove("active");
   });
 }
 
